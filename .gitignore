@@ -1,0 +1,10 @@
+/.env*
+/.dev.vars*
+/.wrangler/
+/.vercel/
+/dist-pages/
+/dist-api/
+/node_modules/
+/.assetsignore
+/vercel.json
+/api/

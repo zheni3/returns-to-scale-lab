@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="feedback-endpoint" content="">
+  <meta name="description" content="用同一个生产函数对照两种投入变化，理解边际产量递减与规模报酬递增为何能同时成立。">
+  <title>边际产量与规模报酬｜中级微观经济学</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#main">中级微观经济学 <span>生产理论</span></a>
+      <nav aria-label="页面导航">
+        <a href="#experiment">对照实验</a>
+        <a href="#practice">预测练习</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">边际产量与规模报酬</p>
+        <h1 id="page-title">边际产量在递减，<br>产量还能超过两倍吗？</h1>
+        <p class="hero-copy">用同一个生产函数，分别比较只增加劳动和劳动、设备同比增加时的产量。先确定哪些投入在变，再决定该比较什么。</p>
+        <a class="button" href="#experiment">开始对照实验</a>
+      </div>
+      <div class="hero-example">
+        <p class="eyebrow">课堂生产函数</p>
+        <p class="hero-formula"><var>Q</var> = <var>L</var><sup>⅔</sup> <var>K</var><sup>⅔</sup></p>
+        <dl>
+          <div><dt><var>L</var></dt><dd>劳动投入</dd></div>
+          <div><dt><var>K</var></dt><dd>设备投入</dd></div>
+          <div><dt><var>Q</var></dt><dd>总产量</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="experiment" aria-labelledby="experiment-title">
+      <div class="section-heading">
+        <h2 id="experiment-title">对照两种投入变化</h2>
+        <p>拖动滑杆，观察每种变化下应该比较的数字。投入数量和倍数为模拟参数，产量按课堂公式计算。</p>
+      </div>
+      <noscript><p class="note">请启用 JavaScript 使用滑杆和练习。此页仍显示默认参数的结果与推导。</p></noscript>
+
+      <div class="experiment-grid">
+        <article class="experiment marginal" aria-labelledby="marginal-title">
+          <div class="card-heading">
+            <p class="eyebrow">只改变一种投入</p>
+            <h3 id="marginal-title">多投入一单位劳动</h3>
+            <p>设备始终为 1。比较连续两次各增加 1 单位劳动带来的产量增量。</p>
+          </div>
+          <div class="slider-field">
+            <label for="labor-control">起始劳动投入</label>
+            <output id="labor-output" for="labor-control" aria-live="off">1</output>
+            <input id="labor-control" type="range" min="1" max="8" step="1" value="1">
+            <div class="range-labels" aria-hidden="true"><span>1</span><span>8</span></div>
+          </div>
+          <div class="figure" role="group" aria-label="设备固定时，三种劳动投入对应的总产量">
+            <div class="bar-row"><span id="labor-label-0">劳动 1</span><span class="track" aria-hidden="true"><span class="bar" id="labor-bar-0" style="--bar-size: 48.1%"></span></span><strong id="labor-value-0">1.000</strong></div>
+            <div class="bar-row"><span id="labor-label-1">劳动 2</span><span class="track" aria-hidden="true"><span class="bar" id="labor-bar-1" style="--bar-size: 76.3%"></span></span><strong id="labor-value-1">1.587</strong></div>
+            <div class="bar-row"><span id="labor-label-2">劳动 3</span><span class="track" aria-hidden="true"><span class="bar" id="labor-bar-2" style="--bar-size: 100%"></span></span><strong id="labor-value-2">2.080</strong></div>
+          </div>
+          <dl class="metrics" id="labor-metrics" aria-live="polite" aria-atomic="true">
+            <div><dt>第一次的增量</dt><dd id="increment-first">+0.587</dd></div>
+            <div><dt>第二次的增量</dt><dd id="increment-second">+0.493</dd></div>
+          </dl>
+          <p class="takeaway">总产量仍在上升，每多投入一单位劳动带来的增量在缩小。</p>
+        </article>
+
+        <article class="experiment scale" aria-labelledby="scale-title">
+          <div class="card-heading">
+            <p class="eyebrow">所有投入同比例改变</p>
+            <h3 id="scale-title">劳动和设备一起增加</h3>
+            <p>从劳动、设备各 1 单位开始。把两种投入同时扩大相同倍数，再比较总产量的倍数。</p>
+          </div>
+          <div class="slider-field">
+            <label for="scale-control">投入扩大倍数</label>
+            <output id="scale-output" for="scale-control" aria-live="off">2 倍</output>
+            <input id="scale-control" type="range" min="1.1" max="4" step="0.1" value="2" aria-valuetext="2 倍">
+            <div class="range-labels" aria-hidden="true"><span>1.1 倍</span><span>4 倍</span></div>
+          </div>
+          <div class="figure" role="group" aria-label="起始产量、同比例增长时的对照产量和实际产量">
+            <div class="bar-row"><span>起始产量</span><span class="track" aria-hidden="true"><span class="bar" id="scale-bar-0" style="--bar-size: 39.7%"></span></span><strong>1.000</strong></div>
+            <div class="bar-row"><span>同比基准</span><span class="track" aria-hidden="true"><span class="bar baseline" id="scale-bar-1" style="--bar-size: 79.4%"></span></span><strong id="scale-reference">2.000</strong></div>
+            <div class="bar-row"><span>实际产量</span><span class="track" aria-hidden="true"><span class="bar" id="scale-bar-2" style="--bar-size: 100%"></span></span><strong id="scale-total">2.520</strong></div>
+          </div>
+          <dl class="metrics" id="scale-metrics" aria-live="polite" aria-atomic="true">
+            <div><dt>投入扩大倍数</dt><dd id="input-factor">2 倍</dd></div>
+            <div><dt>产量扩大倍数</dt><dd id="output-factor">2.520 倍</dd></div>
+          </dl>
+          <p class="takeaway">「同比基准」假设产量只按投入倍数增加。实际产量超过这个基准，所以规模报酬递增。</p>
+        </article>
+      </div>
+
+      <details class="derivation">
+        <summary>查看定义和推导</summary>
+        <div class="derivation-body">
+          <p><strong>边际产量递减。</strong> 在正投入处，固定设备 <var>K</var>，劳动的边际产量是 ∂<var>Q</var>/∂<var>L</var> = (2/3)<var>L</var><sup>−1/3</sup><var>K</var><sup>2/3</sup>。随着 <var>L</var> 增加，这个正数越来越小。固定劳动后，设备的边际产量也以同样的方式递减。面板显示的是整单位的有限增量，推导里的导数描述的是局部变化率。</p>
+          <p><strong>规模报酬递增。</strong> 令 <var>t</var> &gt; 1，两种投入同时扩大到原来的 <var>t</var> 倍。代回函数得到 <var>Q</var>(<var>tL</var>, <var>tK</var>) = <var>t</var><sup>4/3</sup><var>Q</var>(<var>L</var>, <var>K</var>)。因为 <var>t</var><sup>4/3</sup> &gt; <var>t</var>，产量扩大得比投入更多。</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="practice" class="practice" aria-labelledby="practice-title">
+      <div class="section-heading">
+        <h2 id="practice-title">预测并说明理由</h2>
+        <p>继续使用课堂生产函数。劳动和设备起初各为 1 单位，两者的边际产量都递减。</p>
+      </div>
+      <form id="practice-form">
+        <fieldset>
+          <legend>劳动和设备同时翻倍，总产量会怎样变化？</legend>
+          <label class="choice"><input type="radio" name="prediction" value="below" required> 变为原来的不到两倍</label>
+          <label class="choice"><input type="radio" name="prediction" value="equal"> 恰好变为原来的两倍</label>
+          <label class="choice"><input type="radio" name="prediction" value="above"> 变为原来的两倍以上</label>
+        </fieldset>
+        <label class="reason-label" for="reason">你的理由</label>
+        <p class="hint" id="reason-hint">试着说明前后两种比较各改变了哪些投入，也可以提出你对这道题的疑问。</p>
+        <textarea id="reason" name="reason" rows="3" maxlength="600" required aria-describedby="reason-hint"></textarea>
+        <div class="practice-actions">
+          <button class="button" type="submit" value="check">核对预测</button>
+          <button class="button secondary" id="feedback-button" type="submit" value="feedback" aria-describedby="feedback-note" disabled>获取 AI 反馈</button>
+        </div>
+        <p class="hint feedback-note" id="feedback-note">点击获取 AI 反馈后，所选答案和输入文字将发送给 DeepSeek。</p>
+        <p id="feedback-status" class="feedback-status" role="status" hidden></p>
+        <div class="answer ai-answer" id="model-result" hidden>
+          <p><strong>AI 反馈</strong></p>
+          <p id="model-feedback"></p>
+        </div>
+        <div class="answer" id="practice-result" role="status" hidden>
+          <p><strong id="prediction-status"></strong></p>
+          <p>参考解释：边际产量的变化是在另一种投入固定时比较的。这里两种投入同时翻倍，所以要比较总产量的倍数。两个投入代入同一个生产函数后，产量变为原来的 <strong>2<sup>4/3</sup> ≈ 2.52 倍</strong>。</p>
+        </div>
+      </form>
+    </section>
+
+    <footer class="sources" aria-label="课程资料出处">
+      <p>来源：Xinyi Xu，中山大学岭南学院《Intermediate Microeconomics》第 8 讲，Lec 8_Updated.pdf 第 23、27–31 页。</p>
+      <a href="materials/teaching-notes.md">查看教学材料与页码</a>
+    </footer>
+  </main>
+</body>
+</html>

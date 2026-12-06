@@ -1,0 +1,27 @@
+{
+  "name": "returns-to-scale-lab",
+  "main": "server/worker.mjs",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true,
+  "rules": [
+    {
+      "type": "Text",
+      "globs": [
+        "**/*.md"
+      ],
+      "fallthrough": true
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "FEEDBACK_RATE_LIMIT",
+      "namespace_id": "1061",
+      "simple": {
+        "limit": 12,
+        "period": 60
+      }
+    }
+  ]
+}
