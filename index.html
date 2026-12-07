@@ -15,6 +15,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="#main">中级微观经济学 <span>生产理论</span></a>
       <nav aria-label="页面导航">
+        <a href="#lesson">例题讲解</a>
         <a href="#experiment">对照实验</a>
         <a href="#practice">预测练习</a>
       </nav>
@@ -26,8 +27,8 @@
       <div>
         <p class="eyebrow">边际产量与规模报酬</p>
         <h1 id="page-title">边际产量在递减，<br>产量还能超过两倍吗？</h1>
-        <p class="hero-copy">用同一个生产函数，分别比较只增加劳动和劳动、设备同比增加时的产量。先确定哪些投入在变，再决定该比较什么。</p>
-        <a class="button" href="#experiment">开始对照实验</a>
+        <p class="hero-copy">用同一个生产函数，学会先辨认哪些投入在变，再选对比较基准，解释边际产量递减和规模报酬递增为何可以同时成立。</p>
+        <a class="button" href="#lesson">从例题开始</a>
       </div>
       <div class="hero-example">
         <p class="eyebrow">课堂生产函数</p>
@@ -40,12 +41,55 @@
       </div>
     </section>
 
+    <section id="lesson" class="lesson" aria-labelledby="lesson-title">
+      <div class="section-heading">
+        <h2 id="lesson-title">从同一个起点做两次计算</h2>
+        <p>用上面的课堂生产函数，假设生产技术不变，劳动 <var>L</var> 和设备 <var>K</var> 都大于 0。两次计算均从 <var>L</var> = <var>K</var> = 1 出发，此时 <var>Q</var>(1, 1) = 1。投入取值是教学模拟参数，产量由公式计算。</p>
+      </div>
+
+      <div class="lesson-grid">
+        <article class="lesson-card marginal" aria-labelledby="lesson-marginal">
+          <h3 id="lesson-marginal">设备固定，比较产量增量</h3>
+          <p>让 <var>K</var> 始终等于 1，劳动 <var>L</var> 从 1 加到 2，再加到 3。每次都只多投入 1 单位劳动。</p>
+          <div class="calculation" role="group" aria-label="两次增加劳动的算式">
+            <p><var>Q</var>(2, 1) = 2<sup>2/3</sup> ≈ 1.587<br><var>Q</var>(3, 1) = 3<sup>2/3</sup> ≈ 2.080</p>
+            <p>第一次：<var>Q</var>(2, 1) − <var>Q</var>(1, 1) ≈ <strong>0.587</strong><br>第二次：<var>Q</var>(3, 1) − <var>Q</var>(2, 1) ≈ <strong>0.493</strong></p>
+          </div>
+          <p>两次增量都是正的，所以总产量继续上升。第二次增量更小，说明同样多加 1 单位劳动，带来的额外产量变少了。</p>
+          <h4>用偏导数验证边际产量递减</h4>
+          <p>上面算的是增加整整 1 单位劳动的产量增量。正式的边际产量 <var>MP</var><sub>L</sub> 是固定 <var>K</var> 时，总产量对劳动的瞬时变化率。</p>
+          <div class="calculation">
+            <p class="formula"><var>MP</var><sub>L</sub> = ∂<var>Q</var>/∂<var>L</var> = (2/3)<var>L</var><sup>−1/3</sup><var>K</var><sup>2/3</sup></p>
+            <p class="formula">∂<var>MP</var><sub>L</sub>/∂<var>L</var> = −(2/9)<var>L</var><sup>−4/3</sup><var>K</var><sup>2/3</sup> &lt; 0</p>
+          </div>
+          <p>在正投入范围内，<var>MP</var><sub>L</sub> 为正，但随 <var>L</var> 增加而下降。公式对 <var>L</var> 和 <var>K</var> 对称，固定劳动时，设备的边际产量也随设备增加而下降。</p>
+        </article>
+
+        <article class="lesson-card scale" aria-labelledby="lesson-scale">
+          <h3 id="lesson-scale">投入同比扩大，比较总产量倍数</h3>
+          <p>这次让 <var>L</var> 和 <var>K</var> 一起从 1 变为 2。两种投入都变为原来的 2 倍，所以用起始产量的 2 倍作为基准。</p>
+          <div class="calculation" role="group" aria-label="两种投入同时翻倍的算式">
+            <p><var>Q</var>(2, 2) = 2<sup>2/3</sup> × 2<sup>2/3</sup> = 2<sup>4/3</sup> ≈ <strong>2.520</strong><br>同比基准：2 × <var>Q</var>(1, 1) = <strong>2.000</strong></p>
+          </div>
+          <p>实际产量约为起始产量的 2.520 倍，超过投入的 2 倍。</p>
+          <h4>推广到任意同比扩大的倍数</h4>
+          <p>对任意正投入 <var>L</var>、<var>K</var>，让两者都乘以同一个倍数 <var>t</var> &gt; 1。新产量与 <var>t</var><var>Q</var>(<var>L</var>, <var>K</var>) 比较。</p>
+          <div class="calculation">
+            <p class="formula"><var>Q</var>(<var>tL</var>, <var>tK</var>) = (<var>tL</var>)<sup>2/3</sup>(<var>tK</var>)<sup>2/3</sup><br>= <var>t</var><sup>2/3</sup><var>t</var><sup>2/3</sup><var>Q</var>(<var>L</var>, <var>K</var>) = <var>t</var><sup>4/3</sup><var>Q</var>(<var>L</var>, <var>K</var>)</p>
+          </div>
+          <p>因为 <var>t</var><sup>4/3</sup> = <var>t</var> × <var>t</var><sup>1/3</sup> &gt; <var>t</var>，总产量扩大的倍数始终高于投入扩大的倍数。这就是规模报酬递增。</p>
+        </article>
+      </div>
+
+      <p class="lesson-conclusion"><strong>为什么能同时成立？</strong> 第一条路径固定设备，只观察劳动增加时的额外产量。第二条路径中设备也增加，两种投入各带来一个 <var>t</var><sup>2/3</sup> 的因子，合起来就是 <var>t</var><sup>4/3</sup>。两种结论来自同一个函数，回答的是两种投入路径下的不同问题。</p>
+    </section>
+
     <section id="experiment" aria-labelledby="experiment-title">
       <div class="section-heading">
         <h2 id="experiment-title">对照两种投入变化</h2>
-        <p>拖动滑杆，观察每种变化下应该比较的数字。投入数量和倍数为模拟参数，产量按课堂公式计算。</p>
+        <p>试着把左边的起始劳动调到 3，比较两次产量增量。再把右边的投入倍数调到 3，检查产量是否超过 3 倍。</p>
       </div>
-      <noscript><p class="note">请启用 JavaScript 使用滑杆和练习。此页仍显示默认参数的结果与推导。</p></noscript>
+      <noscript><p class="note">请启用 JavaScript 使用滑杆和练习。</p></noscript>
 
       <div class="experiment-grid">
         <article class="experiment marginal" aria-labelledby="marginal-title">
@@ -96,21 +140,14 @@
           <p class="takeaway">「同比基准」假设产量只按投入倍数增加。实际产量超过这个基准，所以规模报酬递增。</p>
         </article>
       </div>
-
-      <details class="derivation">
-        <summary>查看定义和推导</summary>
-        <div class="derivation-body">
-          <p><strong>边际产量递减。</strong> 在正投入处，固定设备 <var>K</var>，劳动的边际产量是 ∂<var>Q</var>/∂<var>L</var> = (2/3)<var>L</var><sup>−1/3</sup><var>K</var><sup>2/3</sup>。随着 <var>L</var> 增加，这个正数越来越小。固定劳动后，设备的边际产量也以同样的方式递减。面板显示的是整单位的有限增量，推导里的导数描述的是局部变化率。</p>
-          <p><strong>规模报酬递增。</strong> 令 <var>t</var> &gt; 1，两种投入同时扩大到原来的 <var>t</var> 倍。代回函数得到 <var>Q</var>(<var>tL</var>, <var>tK</var>) = <var>t</var><sup>4/3</sup><var>Q</var>(<var>L</var>, <var>K</var>)。因为 <var>t</var><sup>4/3</sup> &gt; <var>t</var>，产量扩大得比投入更多。</p>
-        </div>
-      </details>
     </section>
 
     <section id="practice" class="practice" aria-labelledby="practice-title">
       <div class="section-heading">
         <h2 id="practice-title">预测并说明理由</h2>
-        <p>继续使用课堂生产函数。劳动和设备起初各为 1 单位，两者的边际产量都递减。</p>
+        <p>回到例题的起点，劳动和设备起初各为 1 单位。读一段模拟作答，判断里面的推理是否成立。</p>
       </div>
+      <blockquote class="practice-case">每多投入 1 单位劳动，额外产量会越来越少。因此劳动和设备同时翻倍时，产量最多是原来的两倍。</blockquote>
       <form id="practice-form">
         <fieldset>
           <legend>劳动和设备同时翻倍，总产量会怎样变化？</legend>
@@ -119,13 +156,13 @@
           <label class="choice"><input type="radio" name="prediction" value="above"> 变为原来的两倍以上</label>
         </fieldset>
         <label class="reason-label" for="reason">你的理由</label>
-        <p class="hint" id="reason-hint">试着说明前后两种比较各改变了哪些投入，也可以提出你对这道题的疑问。</p>
+        <p class="hint" id="reason-hint">写出这段推理在哪一步改变了条件，以及判断翻倍后的产量应该比较哪两个量。你也可以写下对本题的疑问，请 AI 帮你核对。</p>
         <textarea id="reason" name="reason" rows="3" maxlength="600" required aria-describedby="reason-hint"></textarea>
         <div class="practice-actions">
           <button class="button" type="submit" value="check">核对预测</button>
           <button class="button secondary" id="feedback-button" type="submit" value="feedback" aria-describedby="feedback-note" disabled>获取 AI 反馈</button>
         </div>
-        <p class="hint feedback-note" id="feedback-note">点击获取 AI 反馈后，所选答案和输入文字将发送给 DeepSeek。</p>
+        <p class="hint feedback-note" id="feedback-note">「核对预测」会显示参考推理。「获取 AI 反馈」会把所选答案和输入文字发给 DeepSeek，核对你对投入条件和比较基准的解释。</p>
         <p id="feedback-status" class="feedback-status" role="status" hidden></p>
         <div class="answer ai-answer" id="model-result" hidden>
           <p><strong>AI 反馈</strong></p>
@@ -133,13 +170,14 @@
         </div>
         <div class="answer" id="practice-result" role="status" hidden>
           <p><strong id="prediction-status"></strong></p>
-          <p>参考解释：边际产量的变化是在另一种投入固定时比较的。这里两种投入同时翻倍，所以要比较总产量的倍数。两个投入代入同一个生产函数后，产量变为原来的 <strong>2<sup>4/3</sup> ≈ 2.52 倍</strong>。</p>
+          <p>第一句成立的条件是设备固定。推到第二句时，设备也翻倍了，比较基准就变成了起始总产量的两倍。</p>
+          <p>代入公式得到 <var>Q</var>(2, 2) = 2<sup>4/3</sup> ≈ <strong>2.520</strong>，超过 <strong>2 × <var>Q</var>(1, 1) = 2.000</strong>。所以总产量超过原来的两倍，边际产量递减也仍然成立。</p>
         </div>
       </form>
     </section>
 
     <footer class="sources" aria-label="课程资料出处">
-      <p>来源：Xinyi Xu，中山大学岭南学院《Intermediate Microeconomics》第 8 讲，Lec 8_Updated.pdf 第 23、27–31 页。</p>
+      <p>教学来源为 Xinyi Xu（中山大学岭南学院）《Intermediate Microeconomics》第 8 讲课件 <cite>Lec 8_Updated.pdf</cite>。第 23 页定义边际产量，第 27–30 页讲解规模报酬，第 31 页例 1 给出并存案例和生产函数。网页的投入数值和模拟作答由本项目编写。</p>
       <a href="materials/teaching-notes.md">查看教学材料与页码</a>
     </footer>
   </main>
