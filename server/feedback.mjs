@@ -3,6 +3,15 @@ const MAX_BODY_BYTES = 4096;
 const MAX_REASON_LENGTH = 600;
 const MAX_FEEDBACK_LENGTH = 500;
 const RESPONSE_HEADERS = { "Cache-Control": "no-store" };
+const DEEPSEEK_ERRORS = {
+  400: "DeepSeek 拒绝了反馈请求的格式（400）。请联系网页维护者。",
+  401: "DeepSeek 密钥验证失败（401）。请核对 Cloudflare 中的 DeepSeek API Key。",
+  402: "DeepSeek API 余额不足（402）。请在 DeepSeek 开放平台查看账户余额。",
+  403: "DeepSeek 拒绝了反馈请求（403）。请在 DeepSeek 开放平台检查 API 访问权限。",
+  404: "DeepSeek 未找到要调用的接口或模型（404）。请联系网页维护者。",
+  422: "DeepSeek 拒绝了模型请求的参数（422）。请联系网页维护者。",
+  429: "DeepSeek 请求达到频率限制（429）。请稍后再试。",
+};
 
 function reject(status, error, headers = {}) {
   return Response.json({ error }, { status, headers: { ...RESPONSE_HEADERS, ...headers } });
@@ -52,16 +61,18 @@ export async function handleFeedback(request, { apiKey, systemPrompt, teachingNo
   if (!PREDICTIONS.has(prediction) || !reason || reason.length > MAX_REASON_LENGTH) {
     return reject(400, "请选择预测，并填写 600 字以内的理由或问题。");
   }
-  if (!apiKey || !systemPrompt?.trim() || !teachingNotes?.trim()) {
+  const key = apiKey?.trim();
+  if (!key || !systemPrompt?.trim() || !teachingNotes?.trim()) {
     return reject(503, "AI 反馈服务暂未配置。");
   }
 
   const signal = AbortSignal.timeout(15_000);
+  let upstream;
   try {
-    const upstream = await fetchImpl("https://api.deepseek.com/chat/completions", {
+    upstream = await fetchImpl("https://api.deepseek.com/chat/completions", {
       method: "POST",
-      headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" },
-      redirect: "error",
+      headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
+      redirect: "manual",
       signal,
       body: JSON.stringify({
         model: "deepseek-flash",
@@ -74,16 +85,26 @@ export async function handleFeedback(request, { apiKey, systemPrompt, teachingNo
         ],
       }),
     });
+  } catch {
+    return signal.aborted
+      ? reject(504, "等待 DeepSeek 回复超时，请稍后重试。")
+      : reject(502, "反馈服务器连接 DeepSeek 失败，请稍后重试。");
+  }
 
-    if (upstream.status === 429) return reject(429, "AI 反馈服务请求较多，请稍后再试。");
-    if (!upstream.ok) return reject(502, "暂时无法获得 AI 反馈，请稍后再试。");
+  if (!upstream.ok) {
+    const error = DEEPSEEK_ERRORS[upstream.status] ??
+      `DeepSeek 接口暂不可用（HTTP ${upstream.status}）。请稍后再试。`;
+    return reject(upstream.status === 429 ? 429 : 502, error);
+  }
 
+  try {
     const completion = (await upstream.json())?.choices?.[0];
-    if (completion?.finish_reason !== "stop" || !completion.message?.content?.trim()) {
+    const content = completion?.message?.content;
+    if (completion?.finish_reason !== "stop" || typeof content !== "string" || !content.trim()) {
       return reject(502, "AI 反馈未完整返回，请重试。");
     }
 
-    const outcome = JSON.parse(completion.message.content);
+    const outcome = JSON.parse(content);
     if (typeof outcome?.in_scope !== "boolean" || typeof outcome.feedback !== "string") {
       return reject(502, "AI 反馈格式有误，请重试。");
     }
@@ -94,7 +115,7 @@ export async function handleFeedback(request, { apiKey, systemPrompt, teachingNo
     return Response.json({ feedback }, { headers: RESPONSE_HEADERS });
   } catch {
     return signal.aborted
-      ? reject(504, "AI 反馈超时，请稍后重试。")
-      : reject(502, "暂时无法获得 AI 反馈，请稍后再试。");
+      ? reject(504, "等待 DeepSeek 回复超时，请稍后重试。")
+      : reject(502, "DeepSeek 返回了无法解析的反馈，请重试。");
   }
 }
