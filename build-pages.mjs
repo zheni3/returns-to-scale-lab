@@ -2,7 +2,13 @@ import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises"
 import { join, resolve } from "node:path";
 
 const placeholder = '<meta name="feedback-endpoint" content="">';
-const siteFiles = ["styles.css", "app.js", "materials/teaching-notes.md"];
+const siteFiles = [
+  "styles.css",
+  "app.js",
+  "materials/teaching-notes.md",
+  "assets/noto-serif-sc-headings.woff2",
+  "assets/OFL-NotoSerifSC.txt",
+];
 
 const endpointValue = process.env.PUBLIC_FEEDBACK_URL?.trim();
 if (!endpointValue) {
@@ -29,7 +35,7 @@ if ((await readdir(destination)).length) {
   throw new Error("Use an empty output directory so only site files can be published.");
 }
 
-await mkdir(join(destination, "materials"));
+await Promise.all(["materials", "assets"].map((folder) => mkdir(join(destination, folder))));
 await Promise.all([
   writeFile(join(destination, "index.html"), index.replace(
     placeholder,

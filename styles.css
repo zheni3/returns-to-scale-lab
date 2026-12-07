@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Lesson Serif";
+  src: url("assets/noto-serif-sc-headings.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --ink: #172632;
@@ -14,6 +22,7 @@
   --scale: #a24c25;
   --math: Georgia, "Times New Roman", serif;
   --display: "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
+  --heading: "Lesson Serif", var(--display);
   font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
   font-size: 100%;
   line-height: 1.75;
@@ -109,6 +118,13 @@ nav a {
 
 nav a:hover { color: var(--brand); border-bottom-color: var(--brand); }
 
+body:has(#lesson:target) nav a[href="#lesson"],
+body:has(#experiment:target) nav a[href="#experiment"],
+body:has(#practice:target) nav a[href="#practice"] {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -143,7 +159,7 @@ nav a:hover { color: var(--brand); border-bottom-color: var(--brand); }
 }
 
 h1 {
-  font: 800 clamp(2.1rem, 4vw, 3.9rem)/1.22 var(--display);
+  font: 700 clamp(2.1rem, 4vw, 3.9rem)/1.24 var(--heading);
   letter-spacing: -.065em;
   color: var(--ink);
 }
@@ -198,6 +214,8 @@ h1 span { display: block; color: var(--brand); }
 .hero-example figcaption {
   display: grid;
   row-gap: .3rem;
+  padding-block-end: .75rem;
+  border-block-end: 1px solid var(--line);
 }
 
 .figure-title {
@@ -240,6 +258,7 @@ h1 span { display: block; color: var(--brand); }
   height: calc(2 * var(--step) + 1px);
   border: solid var(--muted);
   border-width: 0 0 1px 1px;
+  box-shadow: inset -1px 1px #aab2ac66;
   background-image: linear-gradient(to right, #aab2ac66 1px, transparent 1px),
     linear-gradient(to top, #aab2ac66 1px, transparent 1px);
   background-position: left bottom;
@@ -270,7 +289,7 @@ h1 span { display: block; color: var(--brand); }
   width: calc(var(--step) * 1.414214);
   transform: rotate(-45deg);
   transform-origin: left center;
-  background: var(--scale);
+  background: repeating-linear-gradient(90deg, var(--scale) 0 8px, transparent 8px 12px);
 }
 
 .plot-point {
@@ -305,7 +324,10 @@ h1 span { display: block; color: var(--brand); }
 }
 
 .plot-start { --x: 1; --y: 1; }
-.plot-start::before { background: var(--ink); }
+.plot-start::before {
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
 .plot-middle { --x: 2; --y: 1; }
 .plot-end { --x: 3; --y: 1; }
 .plot-double { --x: 2; --y: 2; }
@@ -317,7 +339,8 @@ h1 span { display: block; color: var(--brand); }
   flex-wrap: wrap;
   gap: .25rem 1rem;
   margin: .25rem 0 0;
-  padding: 0;
+  padding: .55rem 0 0;
+  border-block-start: 1px solid var(--line);
   color: var(--muted);
   font-size: .8rem;
   list-style: none;
@@ -325,7 +348,7 @@ h1 span { display: block; color: var(--brand); }
 
 .plot-legend li { display: inline-flex; gap: .38rem; align-items: center; }
 .plot-legend li::before { content: ""; width: .85rem; height: 3px; border-radius: 1rem; background: var(--labor); }
-.plot-legend li:last-child::before { background: var(--scale); }
+.plot-legend li:last-child::before { background: repeating-linear-gradient(90deg, var(--scale) 0 4px, transparent 4px 6px); }
 
 .section-heading {
   display: grid;
@@ -334,7 +357,7 @@ h1 span { display: block; color: var(--brand); }
 }
 
 .section-heading p { max-width: 48em; color: var(--muted); }
-h2 { font: 800 clamp(1.6rem, 3.15vw, 2.65rem)/1.25 var(--display); letter-spacing: -.05em; }
+h2 { font: 700 clamp(1.6rem, 3.15vw, 2.65rem)/1.26 var(--heading); letter-spacing: -.05em; }
 h3 { font-size: clamp(1.16rem, 2.2vw, 1.43rem); letter-spacing: -.02em; }
 
 .lesson, .experiment-section { margin-block-end: 4.8rem; }
@@ -441,6 +464,49 @@ h3 { font-size: clamp(1.16rem, 2.2vw, 1.43rem); letter-spacing: -.02em; }
   cursor: pointer;
 }
 
+@media (forced-colors: none) {
+  .slider-field input {
+    appearance: none;
+    background: transparent;
+    --range-progress: 0%;
+    --range-track: linear-gradient(to right, var(--accent) 0 var(--range-progress), var(--line) var(--range-progress) 100%);
+  }
+
+  #scale-control { --range-progress: 31.0345%; }
+
+  .slider-field input::-webkit-slider-runnable-track {
+    height: .28rem;
+    border-radius: 1rem;
+    background: var(--range-track);
+  }
+
+  .slider-field input::-moz-range-track {
+    height: .28rem;
+    border-radius: 1rem;
+    background: var(--range-track);
+  }
+
+  .slider-field input::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.05rem;
+    height: 1.05rem;
+    margin-block-start: -.385rem;
+    border: 2px solid var(--tint);
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  .slider-field input::-moz-range-thumb {
+    width: .8rem;
+    height: .8rem;
+    border: 2px solid var(--tint);
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+}
+
 .range-labels {
   display: flex;
   justify-content: space-between;
@@ -476,24 +542,37 @@ h3 { font-size: clamp(1.16rem, 2.2vw, 1.43rem); letter-spacing: -.02em; }
 }
 
 .metrics {
+  --metric-gap: 1.85rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .55rem;
+  gap: var(--metric-gap);
   margin: 0;
 }
 
 .metrics div {
+  position: relative;
   padding: .55rem .25rem .35rem 0;
   border-block-start: 1px solid var(--line);
 }
+
+.metrics div:last-child::before {
+  position: absolute;
+  top: 1.9rem;
+  inset-inline-start: calc(var(--metric-gap) / -2);
+  transform: translateX(-50%);
+  color: var(--muted);
+  font: 500 1.25rem/1 var(--math);
+}
+
+.marginal .metrics div:last-child::before { content: ">" / ""; }
+.scale .metrics div:last-child::before { content: "<" / ""; }
 
 .metrics dt { color: var(--muted); font-size: .84rem; }
 .metrics dd {
   margin: .1rem 0 0;
   color: var(--accent);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
   font: 500 clamp(1.3rem, 2.8vw, 2.25rem)/1.18 var(--math);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .takeaway {
@@ -514,8 +593,9 @@ h3 { font-size: clamp(1.16rem, 2.2vw, 1.43rem); letter-spacing: -.02em; }
 }
 
 .practice-case {
-  padding: .2rem 0 .2rem .95rem;
+  padding: .7rem .95rem;
   border-inline-start: 2px solid var(--scale);
+  background: var(--sand);
 }
 
 .practice-case blockquote { font-family: var(--display); font-size: 1.05rem; }

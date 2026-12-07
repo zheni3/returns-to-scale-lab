@@ -10,6 +10,12 @@ function updateBar(bar, value, maximum) {
   bar.style.setProperty("--bar-size", `${100 * value / maximum}%`);
 }
 
+function updateRangeProgress(control) {
+  const minimum = Number(control.min);
+  const span = Number(control.max) - minimum;
+  control.style.setProperty("--range-progress", `${100 * (control.valueAsNumber - minimum) / span}%`);
+}
+
 const laborControl = document.getElementById("labor-control");
 const laborOutput = document.getElementById("labor-output");
 const laborRows = Array.from({ length: 3 }, (_, index) => ({
@@ -26,6 +32,7 @@ function renderLabor() {
   const quantities = [start, start + 1, start + 2];
   const totals = quantities.map((labor) => production(labor, equipment));
   laborOutput.textContent = start;
+  updateRangeProgress(laborControl);
 
   laborRows.forEach(({ label, value, bar }, index) => {
     label.textContent = `劳动 ${quantities[index]}`;
@@ -56,6 +63,7 @@ function renderScale() {
 
   scaleOutput.textContent = factorLabel;
   scaleControl.setAttribute("aria-valuetext", factorLabel);
+  updateRangeProgress(scaleControl);
   inputFactor.textContent = factorLabel;
   outputFactor.textContent = `${(total / start).toFixed(3)} 倍`;
   referenceOutput.textContent = reference.toFixed(3);
