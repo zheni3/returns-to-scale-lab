@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="feedback-endpoint" content="">
   <meta name="description" content="用同一个生产函数对照两种投入变化，理解边际产量递减与规模报酬递增为何能同时成立。">
-  <title>边际产量与规模报酬｜中级微观经济学</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>边际产量在递减，规模报酬还能递增吗？｜中级微观经济学</title>
+  <link rel="stylesheet" href="styles.css?v=2">
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#main">中级微观经济学 <span>生产理论</span></a>
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>中级微观经济学</a>
       <nav aria-label="页面导航">
         <a href="#lesson">例题讲解</a>
         <a href="#experiment">对照实验</a>
@@ -24,21 +24,39 @@
 
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="page-title">
-      <div>
-        <p class="eyebrow">边际产量与规模报酬</p>
-        <h1 id="page-title">边际产量在递减，<br>产量还能超过两倍吗？</h1>
-        <p class="hero-copy">用同一个生产函数，学会先辨认哪些投入在变，再选对比较基准，解释边际产量递减和规模报酬递增为何可以同时成立。</p>
-        <a class="button" href="#lesson">从例题开始</a>
+      <div class="hero-content">
+        <p class="eyebrow">第 8 讲 · 生产理论</p>
+        <h1 id="page-title">边际产量在递减，<span>规模报酬还能递增吗？</span></h1>
+        <p class="hero-copy">从同一个生产函数出发，沿两条投入路径计算产量。先辨认哪些投入在变，再选对比较基准。</p>
+        <a class="button hero-button" href="#lesson">从例题开始 <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="hero-example">
-        <p class="eyebrow">课堂生产函数</p>
-        <p class="hero-formula"><var>Q</var> = <var>L</var><sup>⅔</sup> <var>K</var><sup>⅔</sup></p>
-        <dl>
-          <div><dt><var>L</var></dt><dd>劳动投入</dd></div>
-          <div><dt><var>K</var></dt><dd>设备投入</dd></div>
-          <div><dt><var>Q</var></dt><dd>总产量</dd></div>
-        </dl>
-      </div>
+      <figure class="hero-example">
+        <figcaption>
+          <p class="eyebrow">从同一个投入起点出发</p>
+          <p class="hero-formula"><var>Q</var> = <var>L</var><sup>2/3</sup><var>K</var><sup>2/3</sup></p>
+          <dl class="formula-key">
+            <div><dt><var>Q</var></dt><dd>总产量</dd></div>
+            <div><dt><var>L</var></dt><dd>劳动</dd></div>
+            <div><dt><var>K</var></dt><dd>设备</dd></div>
+          </dl>
+        </figcaption>
+        <div class="plot" role="img" aria-label="横轴为劳动，纵轴为设备。从劳动和设备都为 1 出发。设备固定时，劳动从 1 增至 2、再增至 3。两种投入一起翻倍时，劳动和设备都增至 2。">
+          <div class="plot-grid" aria-hidden="true">
+            <span class="axis-y">设备 <var>K</var></span>
+            <span class="axis-x">劳动 <var>L</var></span>
+            <span class="plot-path plot-horizontal"></span>
+            <span class="plot-path plot-diagonal"></span>
+            <span class="plot-point plot-start"><span>(1, 1)</span></span>
+            <span class="plot-point plot-middle"><span>(2, 1)</span></span>
+            <span class="plot-point plot-end"><span>(3, 1)</span></span>
+            <span class="plot-point plot-double"><span>(2, 2)</span></span>
+          </div>
+        </div>
+        <ul class="plot-legend">
+          <li>设备固定</li>
+          <li>两种投入同比扩大</li>
+        </ul>
+      </figure>
     </section>
 
     <section id="lesson" class="lesson" aria-labelledby="lesson-title">
@@ -49,7 +67,10 @@
 
       <div class="lesson-grid">
         <article class="lesson-card marginal" aria-labelledby="lesson-marginal">
-          <h3 id="lesson-marginal">设备固定，比较产量增量</h3>
+          <header>
+            <p class="eyebrow">边际产量</p>
+            <h3 id="lesson-marginal">设备固定，比较产量增量</h3>
+          </header>
           <p>让 <var>K</var> 始终等于 1，劳动 <var>L</var> 从 1 加到 2，再加到 3。每次都只多投入 1 单位劳动。</p>
           <div class="calculation" role="group" aria-label="两次增加劳动的算式">
             <p><var>Q</var>(2, 1) = 2<sup>2/3</sup> ≈ 1.587<br><var>Q</var>(3, 1) = 3<sup>2/3</sup> ≈ 2.080</p>
@@ -66,7 +87,10 @@
         </article>
 
         <article class="lesson-card scale" aria-labelledby="lesson-scale">
-          <h3 id="lesson-scale">投入同比扩大，比较总产量倍数</h3>
+          <header>
+            <p class="eyebrow">规模报酬</p>
+            <h3 id="lesson-scale">投入同比扩大，比较总产量倍数</h3>
+          </header>
           <p>这次让 <var>L</var> 和 <var>K</var> 一起从 1 变为 2。两种投入都变为原来的 2 倍，所以用起始产量的 2 倍作为基准。</p>
           <div class="calculation" role="group" aria-label="两种投入同时翻倍的算式">
             <p><var>Q</var>(2, 2) = 2<sup>2/3</sup> × 2<sup>2/3</sup> = 2<sup>4/3</sup> ≈ <strong>2.520</strong><br>同比基准：2 × <var>Q</var>(1, 1) = <strong>2.000</strong></p>
@@ -84,10 +108,10 @@
       <p class="lesson-conclusion"><strong>为什么能同时成立？</strong> 第一条路径固定设备，只观察劳动增加时的额外产量。第二条路径中设备也增加，两种投入各带来一个 <var>t</var><sup>2/3</sup> 的因子，合起来就是 <var>t</var><sup>4/3</sup>。两种结论来自同一个函数，回答的是两种投入路径下的不同问题。</p>
     </section>
 
-    <section id="experiment" aria-labelledby="experiment-title">
+    <section id="experiment" class="experiment-section" aria-labelledby="experiment-title">
       <div class="section-heading">
         <h2 id="experiment-title">对照两种投入变化</h2>
-        <p>试着把左边的起始劳动调到 3，比较两次产量增量。再把右边的投入倍数调到 3，检查产量是否超过 3 倍。</p>
+        <p>把起始劳动调到 3，比较两次产量增量。再把投入倍数调到 3，检查产量是否超过 3 倍。</p>
       </div>
       <noscript><p class="note">请启用 JavaScript 使用滑杆和练习。</p></noscript>
 
@@ -143,11 +167,16 @@
     </section>
 
     <section id="practice" class="practice" aria-labelledby="practice-title">
-      <div class="section-heading">
-        <h2 id="practice-title">预测并说明理由</h2>
-        <p>回到例题的起点，劳动和设备起初各为 1 单位。读一段模拟作答，判断里面的推理是否成立。</p>
+      <div class="practice-context">
+        <div class="section-heading">
+          <h2 id="practice-title">预测并说明理由</h2>
+          <p>回到例题的起点，劳动和设备各为 1 单位。判断下方的推理，找出条件发生变化的那一步。</p>
+        </div>
+        <figure class="practice-case">
+          <figcaption>模拟作答</figcaption>
+          <blockquote>「每多投入 1 单位劳动，额外产量会越来越少。因此劳动和设备同时翻倍时，产量最多是原来的两倍。」</blockquote>
+        </figure>
       </div>
-      <blockquote class="practice-case">每多投入 1 单位劳动，额外产量会越来越少。因此劳动和设备同时翻倍时，产量最多是原来的两倍。</blockquote>
       <form id="practice-form">
         <fieldset>
           <legend>劳动和设备同时翻倍，总产量会怎样变化？</legend>
