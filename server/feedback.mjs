@@ -1,4 +1,5 @@
 const PREDICTIONS = new Set(["below", "equal", "above"]);
+const TEACHING_SOURCE_PAGES = new Set([23, 27, 28, 29, 30, 31]);
 const MAX_BODY_BYTES = 4096;
 const MAX_REASON_LENGTH = 600;
 const MAX_FEEDBACK_LENGTH = 500;
@@ -109,10 +110,17 @@ export async function handleFeedback(request, { apiKey, systemPrompt, teachingNo
       return reject(502, "AI 反馈格式有误，请重试。");
     }
 
-    const feedback = outcome.in_scope ? outcome.feedback.trim() : "无法回答";
+    const feedback = outcome.feedback.trim();
+    const pages = outcome.source_pages;
+    const hasSource = Array.isArray(pages) && pages.length >= 1 && pages.length <= 3 &&
+      pages.every((page) => TEACHING_SOURCE_PAGES.has(page));
+    if (!outcome.in_scope || !hasSource || feedback === "无法回答") {
+      return Response.json({ feedback: "无法回答" }, { headers: RESPONSE_HEADERS });
+    }
     if (!feedback || feedback.length > MAX_FEEDBACK_LENGTH) return reject(502, "AI 反馈格式有误，请重试。");
 
-    return Response.json({ feedback }, { headers: RESPONSE_HEADERS });
+    const pageList = [...new Set(pages)].sort((first, second) => first - second).join("、");
+    return Response.json({ feedback: feedback + "\n依据为 Lec 8 第 " + pageList + " 页。" }, { headers: RESPONSE_HEADERS });
   } catch {
     return signal.aborted
       ? reject(504, "等待 DeepSeek 回复超时，请稍后重试。")
